@@ -36,6 +36,11 @@ create policy "Allow uploading memories"
   on storage.objects for insert
   with check (bucket_id = 'memories');
 
+create policy "Allow updating memories"
+  on storage.objects for update
+  using (bucket_id = 'memories')
+  with check (bucket_id = 'memories');
+
 create policy "Allow deleting memories"
   on storage.objects for delete
   using (bucket_id = 'memories');
