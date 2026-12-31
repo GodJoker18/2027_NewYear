@@ -46,7 +46,7 @@ export const Scene3Wishes: React.FC<SceneProps> = ({ story, onNext, fireworksRef
   const allRevealed = revealedCount === 3;
 
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-between px-5 pb-12 pt-16 sm:px-8 sm:pt-14">
+    <div className="relative flex min-h-full w-full flex-col items-center justify-between px-5 pb-20 pt-14 sm:px-8 sm:pb-12 sm:pt-14">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
