@@ -26,7 +26,7 @@ export const Scene4Promises: React.FC<SceneProps> = ({ story, onNext, fireworksR
   };
 
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center px-5 py-10 text-center">
+    <div className="relative flex min-h-full w-full flex-col items-center justify-center px-5 pb-20 pt-14 text-center sm:py-10">
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
         <p className="text-[11px] uppercase tracking-[0.3em] text-blush-200/80">
           {popped ? 'Sealed with all my heart' : 'Tap the party popper'}
@@ -84,24 +84,24 @@ export const Scene4Promises: React.FC<SceneProps> = ({ story, onNext, fireworksR
           </span>
         </motion.button>
       ) : (
-        <div className="my-8 flex w-full max-w-xl flex-col gap-4">
+        <div className="my-6 flex w-full max-w-xl flex-col gap-3 sm:my-8 sm:gap-4">
           {story.promises.map((promise, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 42, scale: 0.88, rotate: idx % 2 === 0 ? -2.5 : 2.5 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotate: idx === 1 ? 0 : idx === 0 ? -1 : 1 }}
               transition={{ delay: 0.18 + idx * 0.42, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-panel relative overflow-hidden rounded-2xl px-6 py-5 text-left shadow-[0_14px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(244,167,185,0.14)]"
+              className="glass-panel relative overflow-hidden rounded-2xl px-5 py-4 text-left shadow-[0_14px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(244,167,185,0.14)] sm:px-6 sm:py-5"
             >
-              <div className="flex items-start gap-4">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blush-300/35 bg-blush-300/15">
-                  <Heart className="h-4 w-4 fill-blush-300 text-blush-300" />
+              <div className="flex items-start gap-3.5 sm:gap-4">
+                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-blush-300/35 bg-blush-300/15 sm:h-9 sm:w-9">
+                  <Heart className="h-3.5 w-3.5 fill-blush-300 text-blush-300 sm:h-4 sm:w-4" />
                 </div>
                 <div>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-blush-200/80">
                     Promise {idx + 1}
                   </span>
-                  <p className="mt-1 font-display text-xl leading-snug text-champagne sm:text-2xl">
+                  <p className="mt-0.5 font-display text-lg leading-snug text-champagne sm:mt-1 sm:text-2xl">
                     {promise}
                   </p>
                 </div>

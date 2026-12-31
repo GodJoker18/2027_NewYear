@@ -109,7 +109,7 @@ export const StoryExperience: React.FC<StoryExperienceProps> = ({ story }) => {
       <MusicToggle muted={muted} onToggle={handleToggleMute} />
 
       {/* Active Full-Screen Scene */}
-      <main className="relative z-30 h-full w-full overflow-hidden">
+      <main className="no-scrollbar relative z-30 h-full w-full overflow-x-hidden overflow-y-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={scene}
