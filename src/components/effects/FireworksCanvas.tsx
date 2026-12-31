@@ -164,11 +164,22 @@ export const FireworksCanvas = forwardRef<FireworksHandle, FireworksCanvasProps>
       window.addEventListener('resize', resize);
 
       let rafId = 0;
+      let hadParticles = false;
       const loop = () => {
+        const list = particlesRef.current;
+        if (list.length === 0) {
+          if (hadParticles) {
+            ctx.clearRect(0, 0, sizeRef.current.w, sizeRef.current.h);
+            hadParticles = false;
+          }
+          rafId = requestAnimationFrame(loop);
+          return;
+        }
+        hadParticles = true;
+
         const { w, h } = sizeRef.current;
         ctx.clearRect(0, 0, w, h);
 
-        const list = particlesRef.current;
         for (let i = list.length - 1; i >= 0; i--) {
           const p = list[i];
           p.life += 1;
@@ -196,15 +207,16 @@ export const FireworksCanvas = forwardRef<FireworksHandle, FireworksCanvasProps>
           p.y += p.vy;
 
           if (p.kind === 'spark') {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, alpha);
+            const radius = p.size * (1 - progress * 0.4);
+            ctx.globalAlpha = Math.max(0, alpha * 0.32);
             ctx.fillStyle = p.color;
-            ctx.shadowColor = p.color;
-            ctx.shadowBlur = 10;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * (1 - progress * 0.4), 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, radius * 2.1, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fill();
           } else if (p.kind === 'confetti') {
             p.rot += p.vRot;
             ctx.save();

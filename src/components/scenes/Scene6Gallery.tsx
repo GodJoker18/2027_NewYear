@@ -115,7 +115,7 @@ export const Scene6Gallery: React.FC<SceneProps> = ({ story, onNext }) => {
                             src={photo.url}
                             alt={caption || 'Memory photo'}
                             className="max-h-60 w-full object-contain"
-                            loading="lazy"
+                            decoding="async"
                           />
                         </div>
                         {caption && (
@@ -157,7 +157,7 @@ export const Scene6Gallery: React.FC<SceneProps> = ({ story, onNext }) => {
                     src={photo.url}
                     alt={photo.caption || `Memory ${idx + 1}`}
                     className="max-h-44 w-full object-contain"
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 {photo.caption && (

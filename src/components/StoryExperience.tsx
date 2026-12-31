@@ -46,6 +46,25 @@ export const StoryExperience: React.FC<StoryExperienceProps> = ({ story }) => {
     }
   }, []);
 
+  // Silently preload all uploaded photos in the background so Scene 6 & Scene 8 open instantly
+  useEffect(() => {
+    if (!story.photos.length) return;
+    const preloaded: HTMLImageElement[] = [];
+    const timer = window.setTimeout(() => {
+      story.photos.forEach((photo) => {
+        if (!photo.url) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = photo.url;
+        preloaded.push(img);
+      });
+    }, 600);
+    return () => {
+      window.clearTimeout(timer);
+      preloaded.length = 0;
+    };
+  }, [story.photos]);
+
   // Stop background music on unmount (e.g. if creator switches back to editor)
   useEffect(() => {
     return () => {
@@ -113,11 +132,11 @@ export const StoryExperience: React.FC<StoryExperienceProps> = ({ story }) => {
         <AnimatePresence mode="wait">
           <motion.div
             key={scene}
-            initial={{ opacity: 0, filter: 'blur(6px)', scale: 0.985 }}
-            animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
-            exit={{ opacity: 0, filter: 'blur(6px)', scale: 1.015 }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full"
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.015 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full w-full will-change-transform"
           >
             {scene === 1 && (
               <Scene1Welcome story={story} onNext={goNext} onStartAudio={handleStartAudio} />

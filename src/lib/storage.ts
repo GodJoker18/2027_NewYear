@@ -217,9 +217,9 @@ export async function publishStoryToCloud(
 
 /**
  * Optimizes an uploaded image file while preserving its original aspect ratio.
- * Keeps mobile loading fast and crisp (max edge 1600px, quality 0.86).
+ * Encodes as compact WebP (JPEG fallback) with max edge 1280px for instant mobile loading.
  */
-export function fileToOptimizedDataUrl(file: File, maxDimension = 1600): Promise<string> {
+export function fileToOptimizedDataUrl(file: File, maxDimension = 1280): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Could not read file'));
@@ -241,8 +241,12 @@ export function fileToOptimizedDataUrl(file: File, maxDimension = 1600): Promise
           return;
         }
         ctx.drawImage(img, 0, 0, targetW, targetH);
-        const mime = file.type === 'image/png' ? 'image/png' : file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
-        resolve(canvas.toDataURL(mime, 0.86));
+        const webp = canvas.toDataURL('image/webp', 0.8);
+        if (webp.startsWith('data:image/webp')) {
+          resolve(webp);
+          return;
+        }
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
       };
       img.src = src;
     };
